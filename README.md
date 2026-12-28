@@ -6,7 +6,18 @@ It answers two questions:
 1. Which ad channel brings real customers, not only sign-ups?
 2. Which sign-ups never reached the Sales team?
 
-**Status:** data loaded and cleaned. The final results (gold) come next.
+## Results
+
+**1. Google brings customers at the lowest cost.** Meta has the cheapest sign-ups, but the most expensive customers.
+
+| Channel | Spend | Sign-ups | Customers | Cost per sign-up | Cost per customer |
+|---|---|---|---|---|---|
+| Google | €10,105 | 235 | 58 | €43.0 | **€174.2** |
+| LinkedIn | €5,939 | 73 | 19 | €81.4 | €312.6 |
+| Meta | €9,776 | 462 | 27 | **€21.2** | €362.1 |
+| Unknown | – | 60 | 6 | – | – |
+
+**2. 49 sign-ups never reached the Sales team.** 6 of them are already customers, so Sales has 43 people to contact.
 
 ## How it works
 
@@ -14,7 +25,7 @@ It answers two questions:
 |---|---|---|
 | Bronze | Load the raw files, without changing them | Done |
 | Silver | Find and fix the errors | Done |
-| Gold | Answer the two questions | Next |
+| Gold | Answer the two questions | Done |
 
 ## Bronze: the raw data
 
@@ -38,8 +49,17 @@ Query: [00_load_check](sql/bronze/00_load_check.sql) checks that every file load
 | Ad spend | None | Nothing to fix | 273 | [04_ad_spend_check](sql/silver/04_ad_spend_check.sql) |
 | Accounts | None | Nothing to fix | 110 | [05_accounts_check](sql/silver/05_accounts_check.sql) |
 
-Each file explains the problem, the solution and the expected result.
-Run them in order, from 00 to 05.
+## Gold: the answers
+
+| Table | Used by | What it answers | Rows | Query |
+|---|---|---|---|---|
+| `channel_performance` | Marketing | Where should we spend the ad money? | 4 | [06_channel_performance](sql/gold/06_channel_performance.sql) |
+| `leads_to_send` | Sales | Who should we contact? | 49 | [07_leads_to_send](sql/gold/07_leads_to_send.sql) |
+
+## How to run it
+
+Run the files in order, from 00 to 07.
+Each file explains what it does and the result to expect.
 
 ## About the data
 
