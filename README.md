@@ -2,6 +2,12 @@
 
 People click on an ad, sign up, and become customers. Some of them get lost on the way. I built this project to find them, and to see which ads really bring customers.
 
+
+
+https://github.com/user-attachments/assets/eafb2880-3f2d-426b-888b-0067d8a84928
+
+
+
 [![Click to watch the video](images/video.png)](https://youtu.be/viP95-oF_VE)
 
 *▶️ Click the picture to [watch the video on YouTube](https://youtu.be/viP95-oF_VE) (58 seconds, with my voice).*
