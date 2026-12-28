@@ -44,6 +44,7 @@ Google and Meta had a similar budget, but Google brought twice as many customers
 
 - `BigQuery`: stores the data and runs the queries
 - `SQL`: checks, cleans and joins the data
+- `Python`: asks a public API for company details
 - `CSV` files: play the role of `Meta Ads`, `Google Ads`, `LinkedIn Ads`, `Segment` and `Salesforce`
 
 ## 🧑‍🍳 The Process
@@ -93,6 +94,20 @@ LEFT JOIN silver.leads AS l     -- keep every sign-up, found in Sales or not
 WHERE l.email IS NULL;          -- keep only those not found in Sales
 ```
 
+### 🐍 Python: Add Company Details
+
+A name alone is not enough to prepare a sales call. This [Python file](python/company_details.py) asks the free French company API for more details:
+
+```python
+answer = requests.get(url, params={"q": "Le Petit Fleuriste Bordeaux"})
+```
+
+| Business | City | Team | Locations | Open since |
+|---|---|---|---|---|
+| Florist | Bordeaux | 3 to 5 people | 2 | 2014 |
+
+*This is a separate test with a real company, because the companies in my data are invented.*
+
 ## 🧠 Technical Choices
 
 - **Keep the oldest lead, not the newest**: The second copy always says `new`, so it hides the real status. I use `ROW_NUMBER()` to number the rows of each person, and keep the first.
@@ -105,6 +120,8 @@ WHERE l.email IS NULL;          -- keep only those not found in Sales
 
 - **Write the expected result in each query**: For example, `Expected: 39 lines`. If the result is different, something changed in the data.
 
+- **Never take the first API result blindly**: "Le Petit Fleuriste" alone gives more than 30 companies. I keep the result only when there is exactly one, so Sales does not call the wrong company.
+
 ## 📚 What I Learned
 
 - **Check before cleaning**: Two tables had no errors at all. Looking first stopped me from changing data that was already right.
@@ -114,7 +131,7 @@ WHERE l.email IS NULL;          -- keep only those not found in Sales
 ## 💭 How can it be improved?
 
 - Replace the CSV files with API connections.
-- Add company details to each lead with a public API.
+- Connect the Python file to the leads list, to add company details to each lead.
 - Send the missing leads to Salesforce automatically.
 - Send a welcome email with Braze.
 - Use more data: 19 LinkedIn customers are too few for a big decision.
@@ -124,3 +141,4 @@ WHERE l.email IS NULL;          -- keep only those not found in Sales
 1. In BigQuery, create two datasets in the same region (EU): `bronze` and `silver`.
 2. Upload each file from [data](data) into `bronze`, one table per file, with the same name and automatic schema detection.
 3. Run the SQL files in order, from 00 to 07. Each file tells you what result to expect.
+4. Run [company_details.py](python/company_details.py) in Google Colab. You don't need an API key.
