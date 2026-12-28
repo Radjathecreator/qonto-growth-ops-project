@@ -16,7 +16,19 @@ It answers two questions:
 | Silver | Find and fix the errors | Done |
 | Gold | Answer the two questions | Next |
 
-## What I checked and fixed
+## Bronze: the raw data
+
+| Table | What it contains | Rows |
+|---|---|---|
+| `ad_spend` | Money spent on Meta, Google and LinkedIn ads each day | 273 |
+| `signups` | People who signed up on the website | 830 |
+| `web_events` | What visitors do on the website | 3,745 |
+| `crm_leads` | People in the Sales tool | 820 |
+| `accounts` | Customers who opened an account | 110 |
+
+Query: [00_load_check](sql/bronze/00_load_check.sql) checks that every file loaded completely.
+
+## Silver: what I checked and fixed
 
 | Data | Problem found | What I did | Rows before → after | Query |
 |---|---|---|---|---|
@@ -27,7 +39,7 @@ It answers two questions:
 | Accounts | None | Nothing to fix | 110 | [05_accounts_check](sql/silver/05_accounts_check.sql) |
 
 Each file explains the problem, the solution and the expected result.
-Run them in order, from 01 to 05.
+Run them in order, from 00 to 05.
 
 ## About the data
 
