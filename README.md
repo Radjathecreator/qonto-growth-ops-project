@@ -6,7 +6,7 @@ People click on an ad, sign up, and become customers. Some of them get lost on t
 
 https://github.com/user-attachments/assets/eafb2880-3f2d-426b-888b-0067d8a84928
 
-*🎬 58 seconds, with my voice. The player doesn't work? [Watch it on YouTube](https://youtu.be/viP95-oF_VE).*
+*🎬 The player doesn't work? [Watch it on YouTube](https://youtu.be/viP95-oF_VE).*
 
 *All the data is simulated. This is a personal project, not affiliated with Qonto.*
 
