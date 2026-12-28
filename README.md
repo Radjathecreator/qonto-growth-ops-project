@@ -15,23 +15,19 @@ https://github.com/user-attachments/assets/eafb2880-3f2d-426b-888b-0067d8a84928
 
 ## 👋 In Short
 
-- **The problem**: Marketing, Sales and the website use different tools. When the tools don't match, people get lost and the numbers are wrong.
-- **What I did**: I put the data from five sources in one place, fixed the errors, and compared the sources.
-- **What I found**: 49 people signed up, but Sales never received them. And the ads with the cheapest sign-ups were not the ones with the cheapest customers.
+Marketing, Sales and the website use different tools, and some people who sign up on the website never reach Salesforce. I put the data from five sources in BigQuery, cleaned it, and compared the lists by email. 49 people were missing.
+
+I also linked the ad spend to the people who became customers, to see what one customer costs on each channel.
 
 ## 🦄 What It Delivers
 
-Here's what each team gets:
-
-- **Sales**: A list of **49 missing people**. 43 are ready to contact, and 6 are already customers.
-
-- **Marketing**: The real cost of a **customer** for each ad channel, not only the cost of a sign-up.
-
-- **Growth Ops**: Checks that find errors in the data, and can be run again when new data arrives.
+- Sales gets the list of the 49 missing people: 43 to contact, and 6 who are already customers.
+- Marketing gets the cost of one customer for each ad channel.
+- Growth Ops gets checks that find errors in the data, and can be run again when new data arrives.
 
 ### 🎯 The Main Result
 
-**Meta brings the cheapest sign-ups, but Google brings the cheapest customers.**
+Meta brings the cheapest sign-ups. Google brings the cheapest customers, and twice as many as Meta with a similar budget.
 
 | Channel | Spend | Sign-ups | Customers | Cost per sign-up | Cost per customer |
 |---|---|---|---|---|---|
@@ -39,8 +35,6 @@ Here's what each team gets:
 | LinkedIn | €5,939 | 73 | 19 | €81.4 | €312.6 |
 | Meta | €9,776 | 462 | 27 | **€21.2** | €362.1 |
 | Unknown | – | 60 | 6 | – | – |
-
-Google and Meta had a similar budget, but Google brought twice as many customers.
 
 ## 📦 Technologies
 
@@ -68,8 +62,6 @@ The original files, never changed, so I can always go back to them. A [load chec
 | Customer accounts | Who became a customer | [`accounts`](data/accounts.csv) | 110 |
 
 ### 🥈 Silver: Clean the Data
-
-I looked for problems first, then fixed only what was broken.
 
 | Data | Problem | Fix | Rows | Query |
 |---|---|---|---|---|
@@ -112,7 +104,7 @@ answer = requests.get(url, params={"q": "Le Petit Fleuriste Bordeaux"})
 
 ## 🧠 Technical Choices
 
-- **Keep the oldest lead, not the newest**: The second copy always says `new`, so it hides the real status. I use `ROW_NUMBER()` to number the rows of each person, and keep the first.
+- **Keep the oldest lead**: The second copy always says `new`, so it hides the real status. I use `ROW_NUMBER()` to number the rows of each person, and keep the first.
 
 - **Clean emails before joining**: `LOWER(TRIM(email))` removes capital letters and extra spaces. Without it, the same person can look like two different people.
 
@@ -122,13 +114,12 @@ answer = requests.get(url, params={"q": "Le Petit Fleuriste Bordeaux"})
 
 - **Write the expected result in each query**: For example, `Expected: 39 lines`. If the result is different, something changed in the data.
 
-- **Never take the first API result blindly**: "Le Petit Fleuriste" alone gives more than 30 companies. I keep the result only when there is exactly one, so Sales does not call the wrong company.
+- **Accept only one API result**: "Le Petit Fleuriste" alone gives more than 30 companies. I keep the result only when there is exactly one, so Sales does not call the wrong company.
 
 ## 📚 What I Learned
 
-- **Check before cleaning**: Two tables had no errors at all. Looking first stopped me from changing data that was already right.
-- **Choosing is harder than deleting**: Removing duplicates is easy. Knowing which row to keep means understanding how Sales uses the data.
-- **A number needs a team**: "49 missing" is only a number. "43 people to contact" is something Sales can use.
+- With the Salesforce duplicates, I first wondered why I should keep the first row and not the last one. The data gave the answer: for 26 of the 39 people, the last row said `new`, but the first one said `contacted`, `customer` or `lost`.
+- Finding the 49 missing people was not enough to give Sales a list. I also had to compare them with the customer accounts, and 6 of them were already customers.
 
 ## 💭 How can it be improved?
 
