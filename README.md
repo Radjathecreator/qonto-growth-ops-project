@@ -2,9 +2,9 @@
 
 People click on an ad, sign up, and become customers. Some of them get lost on the way. I built this project to find them, and to see which ads really bring customers.
 
-[![Click to watch the video](images/video.png)](video/from-ad-to-customer.mp4)
+[![Click to watch the video](images/video.png)](https://youtu.be/viP95-oF_VE)
 
-*▶️ Click the picture to watch the video (58 seconds, with my voice).*
+*▶️ Click the picture to [watch the video on YouTube](https://youtu.be/viP95-oF_VE) (58 seconds, with my voice).*
 
 *All the data is simulated. This is a personal project, not affiliated with Qonto.*
 
