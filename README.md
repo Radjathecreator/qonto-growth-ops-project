@@ -144,3 +144,7 @@ answer = requests.get(url, params={"q": "Le Petit Fleuriste Bordeaux"})
 2. Upload each file from [data](data) into `bronze`, one table per file, with the same name and automatic schema detection.
 3. Run the SQL files in order, from 00 to 07. Each file tells you what result to expect.
 4. Run [company_details.py](python/company_details.py) in Google Colab. You don't need an API key.
+
+## 🤖 How I Used AI
+
+I used Claude as an assistant to write the code, the video and this page. I ran and checked the queries myself in BigQuery.
