@@ -138,4 +138,4 @@ answer = requests.get(url, params={"q": "Le Petit Fleuriste Bordeaux"})
 
 ## 🤖 How I Used AI
 
-I used Claude as an assistant to write first drafts of queries and code faster. I define the question, then check the joins, totals and definitions before sharing anything. I'm responsible for the result.
+I used Claude as an assistant to write queries and code faster. I define the question, then check the joins, totals and definitions before sharing anything. I'm responsible for the result.
