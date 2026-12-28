@@ -4,6 +4,10 @@
 
 *Simulated data: CSV files play the role of each tool. This is a personal project, not an official Qonto page.*
 
+## Watch the project in 58 seconds
+
+[![Click to watch the video: from an ad to a customer](images/video.png)](video/from-ad-to-customer.mp4)
+
 ## The problems I solve
 
 | Team | Problem | Solution | What I deliver |
