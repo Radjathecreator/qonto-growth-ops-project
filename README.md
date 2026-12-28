@@ -1,5 +1,9 @@
 # Which ad channel brings real customers?
 
+![The pipeline: data from ads, sign-up form, Salesforce, Segment and accounts is cleaned in BigQuery, then becomes three deliverables for Sales, Marketing and Growth Ops](images/pipeline.png)
+
+*Simulated data: CSV files play the role of each tool. This is a personal project, not an official Qonto page.*
+
 A small BigQuery project that follows people from the ad to the opened account.
 It answers two questions:
 
