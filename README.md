@@ -1,0 +1,1 @@
+# qonto-growth-ops-project
