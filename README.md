@@ -147,4 +147,4 @@ answer = requests.get(url, params={"q": "Le Petit Fleuriste Bordeaux"})
 
 ## 🤖 How I Used AI
 
-I used Claude as an assistant to write the code, the video and this page. I ran and checked the queries myself in BigQuery.
+I used Claude as an assistant to write first drafts of queries and code faster. I define the question, then check the joins, totals and definitions before sharing anything. I'm responsible for the result.
